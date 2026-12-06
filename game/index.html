@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Café — a word game of orders and letters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">WORD CAFÉ</div>
+  <div class="tagline">the little café where customers order words</div>
+</header>
+
+<main id="app">
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <h1>Welcome to the Word Café</h1>
+    <p class="lede">
+      Customers don't order food here. They order <strong>words</strong> — each with a
+      picky little rule attached. You cook the word out of letter tiles and serve it
+      before the customer loses patience.
+    </p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Read the order.</strong> Every customer wants a word that fits a rule:
+          <em>containing "OO"</em>, <em>ending in "ING"</em>, <em>with a double letter</em>,
+          <em>that reads the same backwards</em>…</li>
+        <li><strong>Build a word.</strong> Click the letter tiles on your rack — or just
+          type — to spell any real word that fits the rule. Click a plated letter to
+          take it back.</li>
+        <li><strong>Serve it.</strong> Press <em>Serve</em> (or Enter). A good serve pays
+          <strong>10 points per letter</strong>, plus the order's bonus, plus a tip for
+          every second left on the clock.</li>
+        <li><strong>Mind the strikes.</strong> A word that isn't in the dictionary, or
+          doesn't fit the rule, is a strike. Three strikes and the customer walks out.
+          The clock running out does the same.</li>
+        <li><strong>Finish the shift.</strong> A shift is 10 orders. Chain serves
+          together for a streak — every serve from a streak of 3 pays a +25 streak bonus.</li>
+      </ol>
+      <p class="twist">
+        The twist: there is no single "right answer". Any word in the dictionary that
+        fits the order counts — the rack is always stocked so at least one word works.
+        Longer words pay more, so greed is good… if the clock allows it.
+      </p>
+      <p class="controls">
+        Controls: mouse (click tiles and buttons) or keyboard
+        (type letters, Backspace deletes, Enter serves, Esc clears the plate).
+        Shuffle re-deals your rack twice per shift; Skip lets a customer go, twice per shift.
+      </p>
+    </div>
+    <button id="btn-start" class="bigbtn">Start the shift</button>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <span id="hud-order">Order 1 of 10</span>
+      <span id="hud-score">Score 0</span>
+      <span id="hud-streak">Streak 0</span>
+      <span id="hud-served">Served 0</span>
+    </div>
+    <div class="timerbar"><div id="timer-fill"></div></div>
+
+    <div class="ticket">
+      <div class="customer">
+        <div id="customer-face" class="face">?</div>
+        <div>
+          <div id="customer-name" class="customer-name">A customer</div>
+          <div class="customer-wants">would like a word…</div>
+        </div>
+        <div id="ticket-bonus" class="bonus"></div>
+      </div>
+      <div id="ticket-rule" class="rule">…</div>
+      <div id="ticket-detail" class="detail">…</div>
+      <div id="ticket-strikes" class="strikes"></div>
+    </div>
+
+    <div id="feedback" class="feedback" aria-live="polite">Build a word from your tiles, then serve it.</div>
+
+    <div class="plate-wrap">
+      <div class="plate-label">ON THE PLATE</div>
+      <div id="plate" class="plate"></div>
+    </div>
+
+    <div class="rack-wrap">
+      <div class="rack-label">YOUR LETTER RACK</div>
+      <div id="rack" class="rack"></div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-serve" class="bigbtn">Serve it! ⏎</button>
+      <button id="btn-clear" class="btn">Clear plate</button>
+      <button id="btn-shuffle" class="btn">Shuffle rack</button>
+      <button id="btn-skip" class="btn">Let them go</button>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen" hidden>
+    <h1>Shift over!</h1>
+    <div id="end-title" class="end-title">Line Cook</div>
+    <div id="end-score" class="end-score">0</div>
+    <div class="end-stats">
+      <div><span id="end-served">0</span><label>orders served</label></div>
+      <div><span id="end-lost">0</span><label>walked out</label></div>
+      <div><span id="end-best">—</span><label>best word</label></div>
+      <div><span id="end-streak">0</span><label>best streak</label></div>
+    </div>
+    <p id="end-line" class="lede"></p>
+    <button id="btn-again" class="bigbtn">Work another shift</button>
+  </section>
+</main>
+
+<footer class="foot">Word Café — an original word game. Runs fully offline; no network, no installs.</footer>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
