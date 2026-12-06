@@ -208,7 +208,10 @@ function renderPlay(feedback, kind) {
     state.strikes > 0 ? `✗ strike ${state.strikes} of ${MAX_STRIKES}` : "";
   $("hud-order").textContent = `Order ${state.orderNo} of ${ORDERS_PER_SHIFT}`;
   $("hud-score").textContent = `Score ${state.score}`;
-  $("hud-streak").textContent = `Streak ${state.streak}`;
+  $("hud-streak").textContent =
+    state.streak >= STREAK_BONUS_AT
+      ? `Streak ${state.streak} — +${STREAK_BONUS} bonus active`
+      : `Streak ${state.streak}`;
   $("hud-served").textContent = `Served ${state.served}`;
   const fb = $("feedback");
   fb.textContent = feedback;
